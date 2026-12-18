@@ -1,69 +1,291 @@
-import Image from "next/image";
+// "use client";
+// // import { useState, useEffect } from "react";
+// // export default function Home() {
+// //   const [count, setCount] = useState(0);
+// //   useEffect(() => {
+// //     console.log("update count", count);
+// //   }, [count]);
+// //   return (
+// //     <main>
+// //       <h1>Welcome to the use Effect Practice</h1>
+// //       <h2>Count: {count}</h2>
+// //       <button style={{ border: '1px solid #ccc', padding: '10px', margin: '5px' }} onClick={() => setCount(count + 1)}>
+// //         Increment Count
+// //       </button>
+// //       <button style={{ border: '1px solid #ccc', padding: '10px', margin: '5px' }} onClick={() => setCount(count - 1)}>
+// //         Decrement Count
+// //       </button>
+// //       <button style={{ border: '1px solid #ccc', padding: '10px', margin: '5px' }} onClick={() => setCount(0)}>
+// //         Reset Count
+// //       </button>
+// //       <p>This is the main content of the home page.</p>
+// //     </main>
+// //   );
+// // }
+// //////////////////// Use Effect Cleanup Function Practice ///////////////////////
+// // import { useState, useEffect } from "react";
 
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
-}
+// // export default function Home() {
+// //   const [count, setCount] = useState(0);
+
+// //   useEffect(() => {
+// //     const timer = setInterval(() => {
+// //       setCount((prev) => prev + 1);
+// //     }, 1000);
+
+// //     return () => {
+// //       clearInterval(timer);
+// //       console.log("Timer stopped");
+// //     };
+// //   }, []);
+
+// //   return (
+// //     <main>
+// //       <h1>Cleanup Function Practice</h1>
+// //       <h2>Timer: {count}</h2>
+// //     </main>
+// //   );
+// // }
+
+
+// ///////////// Timer App with Start, Stop, and Reset buttons /////////////
+// // import { useState, useEffect } from "react";
+
+// // export default function Home() {
+// //   const [count, setCount] = useState(0);
+// //   const [isRunning, setIsRunning] = useState(false);
+
+// //   useEffect(() => {
+// //     if (!isRunning) return;
+
+// //     const timer = setInterval(() => {
+// //       setCount((prev) => prev + 1);
+// //     }, 1000);
+
+// //     return () => {
+// //       clearInterval(timer);
+// //       console.log("Timer Cleaned");
+// //     };
+// //   }, [isRunning]);
+
+// //   return (
+// //     <main>
+// //       <h1>Timer App</h1>
+
+// //       <h2>Time: {count} Seconds</h2>
+
+// //       <button style={{margin:'10px',padding:'10px', border:'1px solid #ccc'}} onClick={() => setIsRunning(true)}>
+// //         Start
+// //       </button>
+
+// //       <button style={{margin:'10px',padding:'10px', border:'1px solid #ccc'}} onClick={() => setIsRunning(false)}>
+// //         Stop
+// //       </button>
+
+// //       <button
+// //         style={{margin:'10px',padding:'10px', border:'1px solid #ccc'}}
+// //         onClick={() => {
+// //           setIsRunning(false);
+// //           setCount(0);
+// //         }}
+// //       >
+// //         Reset
+// //       </button>
+// //     </main>
+// //   );
+// // }
+
+
+
+// ///////////////////////// Fetch API Practice ///////////////////////
+
+// // import { useState, useEffect } from "react";
+
+// // type User = {
+// //   id: number;
+// //   name: string;
+// //   email: string;
+// // };
+
+// // export default function Home() {
+// //   const [users, setUsers] = useState<User[]>([]);
+// //   const [loading, setLoading] = useState(true);
+
+// //   useEffect(() => {
+// //     async function getUsers() {
+// //       try {
+// //         const response = await fetch(
+// //           "https://jsonplaceholder.typicode.com/users"
+// //         );
+
+// //         const data = await response.json();
+
+// //         setUsers(data);
+// //       } catch (error) {
+// //         console.log("Error fetching users:", error);
+// //       } finally {
+// //         setLoading(false);
+// //       }
+// //     }
+
+// //     getUsers();
+// //   }, []);
+
+// //   return (
+// //     <main>
+// //       <h1>Users List</h1>
+
+// //       {loading ? (
+// //         <p>Loading...</p>
+// //       ) : (
+// //         users.map((user) => (
+// //           <div style={{ border: "1px solid #ccc", margin: "10px", padding: "10px" }} key={user.id}>
+// //             <h2>{user.id}</h2>
+// //             <h2>{user.name}</h2>
+// //             <p>{user.email}</p>
+// //           </div>
+// //         ))
+// //       )}
+// //     </main>
+// //   );
+// // }
+
+// ////////////////////////////// Fetch API with Error Handling and Reload Button ///////////////////////////
+
+
+// import { useState, useEffect } from "react";
+
+// type User = {
+//   id: number;
+//   name: string;
+//   email: string;
+// };
+
+// export default function Home() {
+//   const [users, setUsers] = useState<User[]>([]);
+//   const [loading, setLoading] = useState(false);
+//   const [error, setError] = useState("");
+
+//   const fetchUsers = async () => {
+//     try {
+//       setLoading(true);
+//       setError("");
+
+//       const response = await fetch(
+//         "https://jsonplaceholder.typicode.com/users"
+//       );
+
+//       if (!response.ok) {
+//         throw new Error("Failed to fetch users");
+//       }
+
+//       const data = await response.json();
+
+//       setUsers(data);
+//     } catch (error) {
+//       setError("Something went wrong!");
+//     } finally {
+//       setLoading(false);
+//     }
+//   };
+
+//   useEffect(() => {
+//     fetchUsers();
+//   }, []);
+
+//   return (
+//     <main>
+//       <h1>Users Management</h1>
+
+//       <button onClick={fetchUsers}>
+//         Reload Users
+//       </button>
+
+//       {loading && <p>Loading...</p>}
+
+//       {error && <p>{error}</p>}
+
+//       {!loading && !error &&
+//         users.map((user) => (
+//           <div style={{ border: "1px solid #ccc", margin: "10px", padding: "10px" }} key={user.id}>
+//             <h2>{user.name}</h2>
+//             <p>{user.email}</p>
+//           </div>
+//         ))
+//       }
+//     </main>
+//   );
+// }
+
+///////////////////////////// Server-side Fetching ///////////////////////////
+
+// type User = {
+//   id: number;
+//   name: string;
+//   email: string;
+// };
+
+// export default async function Home() {
+//   const response = await fetch(
+//     "https://jsonplaceholder.typicode.com/users",
+//   {
+//     cache:"no-store",
+//   }
+//   );
+
+//   if (!response.ok) {
+//     throw new Error("Failed to fetch users");
+//   }
+
+//   const users: User[] = await response.json();
+
+//   return (
+//     <main>
+//       <h1>Server-side Fetching</h1>
+
+//       {users.map((user) => (
+//         <div style={{ border: "1px solid #ccc", margin: "10px", padding: "10px" }} key={user.id}>
+//           <h2>{user.name}</h2>
+//           <p>{user.email}</p>
+//         </div>
+//       ))}
+//     </main>
+//   );
+// }
+
+//////////////////////////server-side Fetching with Revalidation ///////////////////////////
+// type Post = {
+//   id: number;
+//   title: string;
+//   body: string;
+// };
+
+// export default async function Home() {
+//   const response = await fetch(
+//     "https://jsonplaceholder.typicode.com/posts",
+//     {
+//       next: {
+//         revalidate: 30,
+//       },
+//     }
+//   );
+
+//   if (!response.ok) {
+//     throw new Error("Failed to fetch posts");
+//   }
+
+//   const posts: Post[] = await response.json();
+
+//   return (
+//     <main>
+//       <h1>Posts List</h1>
+
+//       {posts.slice(0, 10).map((post) => (
+//         <div key={post.id}>
+//           <h2>{post.title}</h2>
+//           <p>{post.body}</p>
+//         </div>
+//       ))}
+//     </main>
+//   );
+// }
